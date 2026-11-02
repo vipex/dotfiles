@@ -1,4 +1,4 @@
-# ghostty 
+# ghostty
 
 auto-update = download
 shell-integration-features = true
@@ -19,6 +19,7 @@ macos-option-as-alt = true
 macos-icon = custom-style
 macos-icon-ghost-color = #30CB00
 macos-icon-screen-color = #999999
+macos-titlebar-style = tabs
 
 # Quick terminal
 keybind = global:cmd+§=toggle_quick_terminal
