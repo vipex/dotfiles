@@ -2,90 +2,163 @@
 
 ## TAPS
 
-#> No additional taps for now.
+tap "darrylmorley/whatcable", trusted: true
+tap "theboredteam/boring-notch", "https://github.com/TheBoredTeam/homebrew-boring-notch"
 
 # FORMULÆ
 
 #> Generic
+
+## Improved top (interactive process viewer)
 brew "htop"
+## Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+## NCurses Disk Usage
 brew "ncdu"
+## Distributed revision control system
 brew "git"
+## User interface to the TELNET protocol
 brew "telnet"
+## Utility that provides fast incremental file transfer
 brew "rsync"
+## Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
+## Curses-based tool for viewing and analyzing log files
 brew "lnav"
+## Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 
 #> Development
+
+## Open source relational database management system
 brew "mysql-client"
 
 #> AWS Tools
-brew "awscli"
-brew "aws-sam-cli"
-brew "cfn-lint"
 
+## Official Amazon AWS command-line interface
+brew "awscli"
+## CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
+brew "aws-sam-cli"
+## Validate CloudFormation templates against the CloudFormation spec
+brew "cfn-lint"
+## Checks CloudFormation templates for compliance using a declarative syntax
+brew "cloudformation-guard"
 
 ## CASKS
 
 #> Security
+
+## Command-line interface for 1Password
 cask "1password-cli"
 
 #> System Utilities
-cask "logi-options+"
 
-#> AWS cli plugin for Session Manager
+## Software for Logitech devices
+cask "logi-options+"
+## Plugin for AWS CLI to start and end sessions that connect to managed instances
 cask "session-manager-plugin"
 
 #> Fonts
+
 cask "font-fira-code"
 cask "font-hack-nerd-font"
 
 #> Browsers
+
 cask "google-chrome@dev"
 cask "firefox"
 cask "brave-browser"
 
 #> Utilities
+
+## Application uninstaller
 cask "appcleaner"
+## Utility to create and modify archives
 cask "betterzip"
+## Compare files and folders
 cask "beyond-compare"
+## Utilities designed to make common development tasks easier
 cask "devtoys"
+## Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+## Password manager app
 cask "keepassxc"
+## File archiver
 cask "keka"
+## Calculator and converter application
 cask "numi"
+## Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-cask "stats"
 
 #> Security
+
+## Tool to show what is persistently installed on the computer
 cask "knockknock"
+## Network monitor
 cask "netiquette"
+## Client program for the OpenVPN Access Server
 cask "openvpn-connect"
+## Process monitor
 cask "processspy"
+## Application for inspecting installer packages
 cask "suspicious-package"
+## Tool to explore all the running tasks (processes)
 cask "taskexplorer"
 
 #> Development
+
+## Universal database tool and SQL client
 cask "dbeaver-community"
+## Interactive JavaScript, Python or SQL interface
 cask "mysql-shell"
+## App to build and share containerised applications and microservices
 cask "docker-desktop"
+## PHP IDE by JetBrains
 cask "phpstorm"
+## Collaboration platform for API development
 cask "postman"
+## GUI for streamlined Redis application development
 cask "redis-insight"
-cask "antigravity"
+## Text editor for code, markup and prose
 cask "sublime-text"
+## Open-source code editor
 cask "visual-studio-code"
 
+#> AI
+
+## Agent orchestration platform
+cask "antigravity"
+## Anthropic's official Claude AI desktop app
+cask "claude"
+## Terminal-based AI coding assistant
+cask "claude-code"
+
 #> Workspace
+
+## Cloud credentials manager
 cask "leapp"
+## Team communication and collaboration software
 cask "slack"
+## Client for the Google Drive storage service
 cask "google-drive"
 
-#> Utils
+#> Others
+
+## Instant messaging application focusing on security
 cask "signal"
+## Native desktop client for WhatsApp
 cask "whatsapp"
+## Music streaming service
 cask "spotify"
+## Open source virtual/remote desktop application
 cask "rustdesk"
+## Remote access and connectivity software focused on security
 cask "teamviewer"
+## Connect to Windows (Remote Desktop)
 cask "windows-app"
+## Menu bar app for USB-C cable diagnostics
+cask "whatcable"
+## Not so boring notch That Rocks
+cask "theboredteam/boring-notch/boring-notch", trusted: true
+## Cloud gaming platform
+cask "nvidia-geforce-now"
