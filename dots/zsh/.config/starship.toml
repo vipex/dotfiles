@@ -1,69 +1,186 @@
 # Starship Configuration File
+# Requires a Nerd Font v3. Glyphs are written as \u / \U escapes so they
+# survive any editor.
+#
+# Layout: one continuous powerline bar.
+#   ( logo time ▶ path | branch !2 | elephant ^8.2 | node v22 )        timer 4s
+#   ❯
+# The bar's start, the green → grey transition and the end cap live in
+# `format` (they always render). Every optional module brings its own
+# leading thin separator, so a module with nothing to show leaves no gap.
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = false
+command_timeout = 1000
 
 palette = "github_dark_default"
 
 format = """
-[](bg:surface fg:bg)$directory$git_branch$git_status$nodejs$rust$python[](bg:none fg:surface) $time
+[\ue0b6](fg:green)\
+$os\
+$time\
+$username\
+[\ue0b0](fg:green bg:overlay)\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$nodejs\
+${custom.php}\
+$rust\
+$golang\
+$python\
+$docker_context\
+[\ue0b4](fg:overlay)\
+$fill\
+$cmd_duration\
+$jobs
 $character"""
 
 [palettes.github_dark_default]
+# Accents use GitHub Dark's brighter scale.
 bg = "#0d1117"
 surface = "#161b22"
-fg = "#c9d1d9"
-blue = "#58a6ff"
-green = "#3fb950"
-orange = "#d29922"
-pink = "#f778ba"
+overlay = "#21262d"
+muted = "#8b949e"
+fg = "#e6edf3"
+blue = "#79c0ff"
+cyan = "#56d4dd"
+ice = "#e0f2ff"
+green = "#56d364"
+yellow = "#ffcc33"
+orange = "#ffb86c"
+purple = "#d2a8ff"
+pink = "#ff9bce"
 red = "#ff7b72"
 
-[directory]
-style = "bg:surface fg:blue"
-read_only = " "
-truncate_to_repo = true
-truncation_length = 3
-format = "[ $path ]($style)"
+# Every optional module in the grey part starts with the same thin separator:
+#   [\ue0b1 ](bg:overlay fg:bg)
 
-[git_branch]
-style = "bg:surface fg:fg"
-symbol = " "
-truncation_length = 20
-format = "[ $symbol$branch ]($style)"
+# ── Green block: identity + clock ───────────────────────────
 
-[git_status]
-style = "bg:surface fg:orange"
-format = "[ $all_status$ahead_behind ]($style)"
+[os]
+disabled = false
+style = "bg:green fg:bg"
+format = "[$symbol]($style)"
 
-[nodejs]
-style = "bg:surface fg:green"
-symbol = " "
-format = "[ $symbol($version) ]($style)"
-
-[php]
-style = "bg:surface fg:blue"
-symbol = " "
-format = "[ $symbol($version) ]($style)"
-
-[rust]
-style = "bg:surface fg:orange"
-symbol = " "
-format = "[ $symbol($version) ]($style)"
-
-[python]
-style = "bg:surface fg:pink"
-symbol = " "
-format = "[ $symbol($version) ]($style)"
+[os.symbols]
+Macos = "\U000F0035"  # md-apple
+Linux = "\U000F033D"  # md-linux
+Ubuntu = "\U000F0548" # md-ubuntu
+Debian = "\U000F08DA" # md-debian
 
 [time]
 disabled = false
 time_format = "%H:%M"
-style = "fg:fg"
-format = "[$time]($style)"
+style = "bg:green fg:bg"
+format = "[ $time ]($style)"
+
+[username]
+show_always = false # only over SSH / as root
+style_user = "bg:green fg:bg bold"
+style_root = "bg:red fg:bg bold"
+format = "[\U000F0004 $user ]($style)"
+
+# ── Grey bar ─────────────────────────────────────────────────
+
+[directory]
+style = "bg:overlay fg:ice bold"
+read_only = " \U000F033E" # md-lock
+read_only_style = "bg:overlay fg:red"
+truncate_to_repo = true
+truncation_length = 3
+truncation_symbol = "…/"
+home_symbol = "~"
+format = "[ \uf07b $path]($style)[$read_only]($read_only_style)[ ](bg:overlay)" # fa-folder
+
+[git_branch]
+style = "bg:overlay fg:yellow"
+symbol = "\U000F062C " # md-source_branch
+truncation_length = 24
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol$branch ]($style)"
+
+[git_state]
+style = "bg:overlay fg:red bold"
+format = "[$state( $progress_current/$progress_total) ]($style)"
+
+[git_status]
+style = "bg:overlay fg:yellow"
+format = "[($all_status$ahead_behind )]($style)"
+conflicted = "=${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "≡${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# ── Toolchains (shown only inside matching projects) ─────────
+
+[nodejs]
+style = "bg:overlay fg:green"
+not_capable_style = "bg:overlay fg:red bold" # version outside package.json "engines"
+symbol = "\U000F0399 " # md-nodejs
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol($version) ]($style)"
+
+# PHP runs in Docker, so show the constraint from composer.json
+# (require.php) instead of the host's `php --version`. Looks in the current
+# directory and every parent, so it also shows in subdirectories.
+[php]
+disabled = true
+
+[custom.php]
+description = "PHP version constraint from the nearest composer.json"
+when = '''d=$PWD; while [ -n "$d" ]; do [ -f "$d/composer.json" ] && exit 0; d=${d%/*}; done; exit 1'''
+command = '''d=$PWD; while [ -n "$d" ] && [ ! -f "$d/composer.json" ]; do d=${d%/*}; done; jq -r '.require.php // empty' "$d/composer.json"'''
+shell = ["sh"]
+style = "bg:overlay fg:purple"
+symbol = "\U000F07C6 " # md-elephant (PHP's mascot)
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol($output) ]($style)"
+
+[rust]
+style = "bg:overlay fg:orange"
+symbol = "\U000F1617 " # md-language_rust
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol($version) ]($style)"
+
+[golang]
+style = "bg:overlay fg:cyan"
+symbol = "\U000F07D3 " # md-language_go
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol($version) ]($style)"
+
+[python]
+style = "bg:overlay fg:pink"
+symbol = "\U000F0320 " # md-language_python
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol($version)( \\($virtualenv\\)) ]($style)"
+
+[docker_context]
+style = "bg:overlay fg:blue"
+symbol = "\U000F0868 " # md-docker
+only_with_files = true
+format = "[\ue0b1 ](bg:overlay fg:bg)[$symbol$context ]($style)"
+
+# ── Right side ───────────────────────────────────────────────
+
+[fill]
+symbol = " "
+
+[cmd_duration]
+min_time = 2_000
+style = "fg:yellow"
+format = "[\U000F051B $duration]($style)" # md-timer_outline
+
+[jobs]
+symbol = "\U000F0493 " # md-cog
+style = "fg:cyan"
+format = " [$symbol$number]($style)"
+
+# ── Prompt line ──────────────────────────────────────────────
 
 [character]
-success_symbol = "[❯](fg:green)"
-error_symbol = "[❯](fg:red)"
-vicmd_symbol = "[❮](fg:blue)"
+success_symbol = "[❯](bold fg:green)"
+error_symbol = "[❯](bold fg:red)"
+vimcmd_symbol = "[❮](bold fg:blue)"
