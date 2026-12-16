@@ -27,3 +27,9 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# Vim state (backups, swap, undo history)
+dots/vim/.vim/backups/*
+dots/vim/.vim/swaps/*
+dots/vim/.vim/undo/*
+!dots/vim/.vim/*/.gitkeep
